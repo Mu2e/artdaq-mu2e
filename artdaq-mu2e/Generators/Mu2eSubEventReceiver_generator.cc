@@ -282,22 +282,7 @@ mu2e::Mu2eSubEventReceiver::Mu2eSubEventReceiver(fhicl::ParameterSet const& ps)
 														   cfoConfig.get<bool>("useCFODRP", false));
 	}
 
-	if (skip_dtc_init_)
-	{
-		try
-		{
-			theInterface_->ReleaseAllBuffers(DTC_DMA_Engine_DAQ);
-		}
-		catch (const std::exception& ex)
-		{
-			throw std::runtime_error(std::string("Mu2eSubEventReceiver: ReleaseAllBuffers failed during init (skip_dtc_init): ") + ex.what());
-		}
-		catch (...)
-		{
-			throw std::runtime_error("Mu2eSubEventReceiver: ReleaseAllBuffers failed during init (skip_dtc_init): unknown exception");
-		}
-		return;  // skip any control of DTC
-	}
+	if (skip_dtc_init_) return;  // skip any control of DTC (the DTC front end owns configure-time buffer release)
 
 	if (ps.get<bool>("load_sim_file", false))
 	{
@@ -457,6 +442,20 @@ bool mu2e::Mu2eSubEventReceiver::getNextDTCFragment(artdaq::FragmentPtrs& frags,
 			metricMan->sendMetric("ROC link4 status", subevtheader->link4_status, "status", 3, artdaq::MetricMode::Maximum);
 			metricMan->sendMetric("ROC link5 status", subevtheader->link5_status, "status", 3, artdaq::MetricMode::Maximum);
 
+			// Counts per reporting interval. Link status: bit 0 ROC timeout, bit 2 packet
+			// sequence number error, bit 3 packet CRC error, bit 6 fatal error, bit 7 error.
+			{
+				const uint8_t linkStatus[6] = {static_cast<uint8_t>(subevtheader->link0_status), static_cast<uint8_t>(subevtheader->link1_status),
+											   static_cast<uint8_t>(subevtheader->link2_status), static_cast<uint8_t>(subevtheader->link3_status),
+											   static_cast<uint8_t>(subevtheader->link4_status), static_cast<uint8_t>(subevtheader->link5_status)};
+				for (int l = 0; l < 6; ++l)
+				{
+					const std::string ln = "ROC link" + std::to_string(l);
+					metricMan->sendMetric(ln + " timeouts", static_cast<int>(linkStatus[l] & 0x01), "events", 3, artdaq::MetricMode::Accumulate);
+					metricMan->sendMetric(ln + " other errors", static_cast<int>((linkStatus[l] & 0x7e) != 0), "events", 3, artdaq::MetricMode::Accumulate);
+				}
+			}
+
 			metricMan->sendMetric("ROC link0 latency", subevtheader->link0_drp_rx_latency, "status", 3, artdaq::MetricMode::Minimum | artdaq::MetricMode::Maximum | artdaq::MetricMode::Average);
 			metricMan->sendMetric("ROC link1 latency", subevtheader->link1_drp_rx_latency, "status", 3, artdaq::MetricMode::Minimum | artdaq::MetricMode::Maximum | artdaq::MetricMode::Average);
 			metricMan->sendMetric("ROC link2 latency", subevtheader->link2_drp_rx_latency, "status", 3, artdaq::MetricMode::Minimum | artdaq::MetricMode::Maximum | artdaq::MetricMode::Average);
@@ -604,6 +603,20 @@ bool mu2e::Mu2eSubEventReceiver::getNextDTCEventFragment(artdaq::FragmentPtrs& f
 			metricMan->sendMetric("ROC link3 status", subevtheader->link3_status, "status", 3, artdaq::MetricMode::Maximum);
 			metricMan->sendMetric("ROC link4 status", subevtheader->link4_status, "status", 3, artdaq::MetricMode::Maximum);
 			metricMan->sendMetric("ROC link5 status", subevtheader->link5_status, "status", 3, artdaq::MetricMode::Maximum);
+
+			// Counts per reporting interval. Link status: bit 0 ROC timeout, bit 2 packet
+			// sequence number error, bit 3 packet CRC error, bit 6 fatal error, bit 7 error.
+			{
+				const uint8_t linkStatus[6] = {static_cast<uint8_t>(subevtheader->link0_status), static_cast<uint8_t>(subevtheader->link1_status),
+											   static_cast<uint8_t>(subevtheader->link2_status), static_cast<uint8_t>(subevtheader->link3_status),
+											   static_cast<uint8_t>(subevtheader->link4_status), static_cast<uint8_t>(subevtheader->link5_status)};
+				for (int l = 0; l < 6; ++l)
+				{
+					const std::string ln = "ROC link" + std::to_string(l);
+					metricMan->sendMetric(ln + " timeouts", static_cast<int>(linkStatus[l] & 0x01), "events", 3, artdaq::MetricMode::Accumulate);
+					metricMan->sendMetric(ln + " other errors", static_cast<int>((linkStatus[l] & 0x7e) != 0), "events", 3, artdaq::MetricMode::Accumulate);
+				}
+			}
 
 			metricMan->sendMetric("ROC link0 latency", subevtheader->link0_drp_rx_latency, "status", 3, artdaq::MetricMode::Minimum | artdaq::MetricMode::Maximum | artdaq::MetricMode::Average);
 			metricMan->sendMetric("ROC link1 latency", subevtheader->link1_drp_rx_latency, "status", 3, artdaq::MetricMode::Minimum | artdaq::MetricMode::Maximum | artdaq::MetricMode::Average);
