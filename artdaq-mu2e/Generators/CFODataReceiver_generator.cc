@@ -26,7 +26,7 @@
 #include <sstream>
 #include <thread>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "CFODataReceiver"
 
 namespace mu2e {

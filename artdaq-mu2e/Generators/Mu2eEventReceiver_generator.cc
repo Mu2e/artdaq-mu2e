@@ -5,7 +5,7 @@
 
 #include "artdaq/Generators/GeneratorMacros.hh"
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "Mu2eEventReceiver"
 
 namespace mu2e {

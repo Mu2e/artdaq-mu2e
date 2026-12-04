@@ -143,7 +143,7 @@ public:
 	using Parameters = ServiceTable<Config>;
 	ArtdaqTimeTrackerServiceInterface(Parameters const& config, ActivityRegistry& areg)
 		: printSummary_{config().printSummary()}
-		, db_{ServiceHandle<DatabaseConnection>{} -> get(
+		, db_{ServiceHandle<DatabaseConnection>{}->get(
 			  config().dbOutput().filename() + "_" + app_name + ".csv")}
 		, overwriteContents_{config().dbOutput().overwrite()}
 		, timeSourceColumnNames_{{"Run", "SubRun", "Event", "Source", "Time"}}

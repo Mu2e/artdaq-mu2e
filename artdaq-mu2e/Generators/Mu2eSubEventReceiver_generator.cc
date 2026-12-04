@@ -54,7 +54,7 @@
 #include <random>
 #include <cmath>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "Mu2eSubEventReceiver"
 
 namespace mu2e {
