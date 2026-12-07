@@ -8,7 +8,7 @@
 #include "zmq.hpp"
 #include <fstream>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "CFOZmqReceiver"
 
 namespace mu2e {

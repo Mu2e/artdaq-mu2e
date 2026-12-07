@@ -14,7 +14,7 @@
 
 #include "artdaq-core/Data/Fragment.hh"
 
-#include "trace.h"
+#include "TRACE/trace.h"
 
 #include <unistd.h>
 #include <iomanip>
