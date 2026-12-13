@@ -5,7 +5,7 @@
 #include "artdaq-core/Data/ContainerFragmentLoader.hh"
 #include "artdaq/DAQdata/Globals.hh"
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "Mu2eEventReceiverBase"
 
 mu2e::Mu2eEventReceiverBase::Mu2eEventReceiverBase(fhicl::ParameterSet const& ps)

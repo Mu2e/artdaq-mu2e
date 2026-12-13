@@ -26,7 +26,7 @@
 #include <sstream>
 #include <thread>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "CFODataReceiver"
 
 namespace mu2e {
@@ -549,6 +549,9 @@ bool mu2e::CFODataReceiver::getNextDTCFragment(artdaq::FragmentPtrs& frags, DTCL
 		else
 		{
 			ewts_[fragment_timestamp] = 1;
+			// Only recent tags are needed for the duplicate check. Without a bound this map
+			// grows by one node per event for the whole run (~2 GB/h at 10 kHz).
+			while (ewts_.size() > 1000000) ewts_.erase(ewts_.begin());
 			TLOG(TLVL_DEBUG + 18) << "Received data with timestamp " << fragment_timestamp << " for the first time";
 		}
 		TLOG(TLVL_DEBUG + 20) << "Initializing a CFO_Event ";

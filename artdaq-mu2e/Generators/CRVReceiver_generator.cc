@@ -2,7 +2,7 @@
 
 #include "artdaq/Generators/GeneratorMacros.hh"
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "CRVReceiver"
 
 namespace mu2e {

@@ -16,7 +16,7 @@
 #include "artdaq-core-mu2e/Overlays/DTCEventFragment.hh"
 #include "artdaq-core/Data/ContainerFragment.hh"
 
-#include "trace.h"
+#include "TRACE/trace.h"
 
 #include <unistd.h>
 #include <iomanip>

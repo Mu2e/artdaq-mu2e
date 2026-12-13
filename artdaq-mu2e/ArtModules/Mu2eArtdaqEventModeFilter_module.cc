@@ -10,7 +10,7 @@
 #include <cstdlib>
 #include <sstream>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 
 #include <cstdint>
 #include <iostream>
